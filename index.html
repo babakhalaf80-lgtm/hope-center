@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مركز الأمل للتخاطب وتنمية المهارات</title>
+  <style>
+    :root {
+      --bg1: #071918;
+      --bg2: #123c3a;
+      --paper: #fbf8f1;
+      --ink: #102524;
+      --muted: #4d605f;
+      --gold: #c29b4a;
+      --gold-2: #e9d59c;
+      --emerald: #134644;
+      --wa: #18874e;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 18px;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(194,155,74,.22), transparent 60%),
+        radial-gradient(circle at top, var(--bg2), var(--bg1));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+    .shell {
+      width: 100%;
+      max-width: 470px;
+      background: var(--paper);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid rgba(194,155,74,.75);
+      box-shadow: 0 28px 70px rgba(0,0,0,.45);
+    }
+    .hero {
+      background: linear-gradient(160deg, #0d2e2d 0%, #174c4a 65%, #0b2322 100%);
+      padding: 24px 22px 26px;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      border-bottom: 2px solid var(--gold);
+    }
+    .emblem {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid var(--gold-2);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,.28);
+    }
+    .emblem svg {
+      width: 44px;
+      height: 44px;
+      stroke: var(--gold-2);
+      fill: none;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .2px;
+      color: var(--gold-2);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(233,213,156,.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #fff;
+      font-weight: 800;
+    }
+    .en {
+      margin: 4px 0 8px;
+      font-size: 11.5px;
+      color: var(--gold-2);
+      opacity: .95;
+    }
+    .lead {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.6;
+    }
+
+    .body { padding: 18px; }
+    .chips-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 0 0 8px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid #d9cbb0;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .chip.active {
+      background: var(--emerald);
+      color: var(--gold-2);
+      border-color: var(--emerald);
+    }
+    .service-note {
+      background: #f3ede0;
+      border-right: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid #e2d8c3;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .k {
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .v {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .mini-btn {
+      background: #f7f2e6;
+      color: var(--emerald);
+      border: 1px solid #d8c8a6;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 12px 0 16px;
+    }
+    .btn {
+      text-decoration: none;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .b-call { background: var(--emerald); color: #fff; }
+    .b-wa { background: var(--wa); color: #fff; }
+    .b-map {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #b8903e, #cfa959);
+      color: #fff;
+    }
+    .b-soft {
+      background: #efe6d1;
+      color: var(--ink);
+      border: 1px solid #d5c298;
+    }
+
+    .form-box {
+      background: #fff;
+      border: 1px solid #e2d8c3;
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e5dcc9;
+    }
+    .stepper span.on { color: var(--emerald); }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { margin-bottom: 10px; }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid #d6cbb5;
+      background: #fcfbf7;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .submit {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      text-align: center;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 52V20" />
+          <path d="M32 36c-8 0-14-5-14-12 7 0 12 4 14 10" />
+          <path d="M32 31c8 0 14-5 14-12-7 0-12 4-14 10" />
+          <path d="M18 53c6-3 22-3 28 0" />
+        </svg>
+      </div>
+      <div class="tag">تقييم فردي • خطط تأهيل مخصصة</div>
+      <h1>مركز الأمل</h1>
+      <div class="en">Hope Center for Speech Therapy &amp; Skills Development</div>
+      <p class="lead">نبدأ بالفهم.. لنصل إلى التمكين — متابعة علمية هادئة تناسب كل طفل.</p>
+    </header>
+
+    <section class="body">
+      <div class="chips-title">استكشف الخدمات (اضغط لتحديدها في الحجز):</div>
+      <div class="chips" id="chips">
+        <button class="chip active" type="button" data-service="تقييم تخاطب وتأخر كلام" data-note="فحص شامل للنطق واللغة والفهم ووضع خطة بداية واضحة للأهل.">تخاطب ولغة</button>
+        <button class="chip" type="button" data-service="اختبار ذكاء وتحديد قدرات" data-note="تطبيق مقاييس معتمدة لتحديد نقاط القوة والاحتياج بدقة.">اختبارات ذكاء</button>
+        <button class="chip" type="button" data-service="تنمية مهارات وتركيز" data-note="تدريبات عملية للانتباه والذاكرة والمهارات الدقيقة والحركية.">مهارات وتركيز</button>
+        <button class="chip" type="button" data-service="تعديل سلوك ومهارات اجتماعية" data-note="برامج داعمة لتنظيم الانفعال والتفاعل الاجتماعي داخل البيت والمدرسة.">تعديل سلوك</button>
+        <button class="chip" type="button" data-service="صعوبات تعلم" data-note="تأهيل داعم للقراءة والكتابة والربط الذهني دون ضغط على الطفل.">صعوبات تعلم</button>
+        <button class="chip" type="button" data-service="جلسات الإرشاد الأسري لأولياء الأمور" data-note="توجيه ودعم عملي للأب والأم لفهم احتياجات الطفل وطرق التعامل اليومي في المنزل.">الإرشاد الأسري</button>
+      </div>
+      <div class="service-note" id="serviceNote">فحص شامل للنطق واللغة والفهم ووضع خطة بداية واضحة للأهل.</div>
+
+      <div class="info-card">
+        <div>
+          <div class="k">العنوان</div>
+          <div class="v" id="addr">طريق كفر السبيل – شارع سلامة طلبة – بيت أمل كارم (قليوب / صنافير)</div>
+        </div>
+        <button class="mini-btn" type="button" onclick="copyTxt('addr','تم نسخ العنوان')">نسخ</button>
+      </div>
+
+      <div class="info-card">
+        <div>
+          <div class="k">رقم الحجز والاستفسار</div>
+          <div class="v" dir="ltr" style="text-align:right;" id="phone">01013792580</div>
+        </div>
+        <button class="mini-btn" type="button" onclick="copyTxt('phone','تم نسخ الرقم')">نسخ</button>
+      </div>
+
+      <div class="cta-grid">
+        <a class="btn b-call" href="tel:01013792580">اتصال مباشر</a>
+        <a class="btn b-wa" href="https://wa.me/201013792580" target="_blank" rel="noopener noreferrer">واتساب المركز</a>
+        <a class="btn b-map" href="https://www.google.com/maps/search/?api=1&query=%D8%B7%D8%B1%D9%8A%D9%82+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B3%D8%A8%D9%8A%D9%84+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B3%D9%84%D8%A7%D9%85%D8%A9+%D8%B7%D9%84%D8%A8%D8%A9+%D9%82%D9%84%D9%8A%D9%88%D8%A8" target="_blank" rel="noopener noreferrer">فتح العنوان على خرائط جوجل</a>
+        <button class="btn b-soft" type="button" onclick="saveContact()">حفظ في الأسماء</button>
+        <button class="btn b-soft" type="button" onclick="sharePage()">مشاركة الصفحة</button>
+      </div>
+
+      <form class="form-box" id="bookingForm">
+        <div class="stepper">
+          <span class="on">1. بيانات الطفل</span>
+          <span>2. الموعد</span>
+          <span>3. تأكيد واتساب</span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="childName">اسم الطفل</label>
+            <input id="childName" type="text" placeholder="مثال: آدم محمد" required />
+          </div>
+          <div class="field">
+            <label for="childAge">سن الطفل</label>
+            <input id="childAge" type="text" placeholder="مثال: 4 سنوات" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">الخدمة المطلوبة</label>
+          <select id="service">
+            <option value="تقييم تخاطب وتأخر كلام">تقييم تخاطب وتأخر كلام</option>
+            <option value="اختبار ذكاء وتحديد قدرات">اختبار ذكاء وتحديد قدرات</option>
+            <option value="تنمية مهارات وتركيز">تنمية مهارات وتركيز</option>
+            <option value="تعديل سلوك ومهارات اجتماعية">تعديل سلوك ومهارات اجتماعية</option>
+            <option value="صعوبات تعلم">صعوبات تعلم</option>
+            <option value="جلسات الإرشاد الأسري لأولياء الأمور">جلسات الإرشاد الأسري لأولياء الأمور</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="availDate">التاريخ المتاح</label>
+            <input id="availDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="availTime">الوقت المتاح</label>
+            <input id="availTime" type="time" required />
+          </div>
+        </div>
+        <button class="btn submit" type="submit">إرسال طلب الحجز على واتساب</button>
+        <div class="status" id="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const serviceSelect = document.getElementById("service");
+    const serviceNote = document.getElementById("serviceNote");
+    const statusEl = document.getElementById("status");
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        serviceSelect.value = btn.dataset.service;
+        serviceNote.textContent = btn.dataset.note;
+      });
+    });
+
+    async function copyRaw(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        statusEl.textContent = msg;
+      } catch {
+        statusEl.textContent = "تعذر النسخ تلقائيًا، انسخ يدويًا";
+      }
+    }
+
+    function copyTxt(id, msg) {
+      const val = document.getElementById(id).textContent.trim();
+      copyRaw(val, msg);
+    }
+
+    function saveContact() {
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:مركز الأمل للتخاطب وتنمية المهارات",
+        "ORG:مركز الأمل",
+        "TEL;TYPE=CELL:+201013792580",
+        "ADR:;;طريق كفر السبيل - شارع سلامة طلبة - بيت أمل كارم;قليوب;;;",
+        "END:VCARD"
+      ].join("\n");
+      const url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hope-center.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusEl.textContent = "تم تنزيل بطاقة حفظ الرقم";
+    }
+
+    async function sharePage() {
+      const shareData = {
+        title: "مركز الأمل للتخاطب وتنمية المهارات",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await copyRaw(window.location.href, "تم نسخ رابط الصفحة للمشاركة");
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("childName").value.trim();
+      const age = document.getElementById("childAge").value.trim();
+      const service = serviceSelect.value;
+      const date = document.getElementById("availDate").value;
+      const time = document.getElementById("availTime").value;
+      const text =
+        `السلام عليكم، طلب حجز في مركز الأمل:\n` +
+        `• اسم الطفل: ${name}\n` +
+        `• السن: ${age}\n` +
+        `• الخدمة: ${service}\n` +
+        `• التاريخ المتاح: ${date}\n` +
+        `• الوقت المتاح: ${time}`;
+      statusEl.textContent = "جاري فتح واتساب بالطلب...";
+      window.open(
+        `https://wa.me/201013792580?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+  </script>
+</body>
+</html>
